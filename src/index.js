@@ -1,13 +1,26 @@
-const UL_RGBA_DESC = [0x06,0x0e,0x2b,0x34,0x02,0x53,0x01,0x01,0x0d,0x01,0x01,0x01,0x01,0x01,0x29];
-const UL_CDCI_DESC = [0x06,0x0e,0x2b,0x34,0x02,0x53,0x01,0x01,0x0d,0x01,0x01,0x01,0x01,0x01,0x28];
-const UL_WAVE_DESC = [0x06,0x0e,0x2b,0x34,0x02,0x53,0x01,0x01,0x0d,0x01,0x01,0x01,0x01,0x01,0x48];
-const UL_MCA_CHANNEL_SUBDESC = [0x06,0x0e,0x2b,0x34,0x02,0x53,0x01,0x01,0x0d,0x01,0x01,0x01,0x01,0x01,0x6b];
-const UL_PRIMER_PACK = [0x06,0x0e,0x2b,0x34,0x02,0x05,0x01,0x01,0x0d,0x01,0x02,0x01,0x01,0x05,0x01];
+const UL_RGBA_DESC = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0d, 0x01, 0x01, 0x01, 0x01, 0x01, 0x29,
+];
+const UL_CDCI_DESC = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0d, 0x01, 0x01, 0x01, 0x01, 0x01, 0x28,
+];
+const UL_WAVE_DESC = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0d, 0x01, 0x01, 0x01, 0x01, 0x01, 0x48,
+];
+const UL_MCA_CHANNEL_SUBDESC = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0d, 0x01, 0x01, 0x01, 0x01, 0x01, 0x6b,
+];
+const UL_PRIMER_PACK = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x05, 0x01, 0x01, 0x0d, 0x01, 0x02, 0x01, 0x01, 0x05, 0x01,
+];
 const UL_MCA_LABEL_DICT_ID = '060e2b340101010e0103070101000000';
-const UL_MCA_CHANNEL_ID    = '060e2b340101010e0103040a00000000';
-const UL_STEREO_SUBDESC = [0x06,0x0e,0x2b,0x34,0x02,0x53,0x01,0x01,0x0d,0x01,0x01,0x01,0x01,0x01,0x63];
-const UL_CRYPTO_CONTEXT = [0x06,0x0e,0x2b,0x34,0x02,0x53,0x01,0x01,0x0d,0x01,0x04,0x01,0x02,0x02,0x00];
-const UL_CRYPT_ESSENCE = [0x06,0x0e,0x2b,0x34,0x02,0x04,0x01,0x01,0x0d,0x01,0x03,0x01,0x02,0x7e,0x01];
+const UL_MCA_CHANNEL_ID = '060e2b340101010e0103040a00000000';
+const UL_STEREO_SUBDESC = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0d, 0x01, 0x01, 0x01, 0x01, 0x01, 0x63,
+];
+const UL_CRYPTO_CONTEXT = [
+  0x06, 0x0e, 0x2b, 0x34, 0x02, 0x53, 0x01, 0x01, 0x0d, 0x01, 0x04, 0x01, 0x02, 0x02, 0x00,
+];
 
 const CHANNEL_LABELS = {
   '03020101': 'L',
@@ -46,38 +59,64 @@ export function matchUL(data, offset, ul) {
 }
 
 export function isPictureElement(data, offset) {
-  return data[offset]    === 0x06 && data[offset+1]  === 0x0e &&
-         data[offset+2]  === 0x2b && data[offset+3]  === 0x34 &&
-         data[offset+4]  === 0x01 && data[offset+5]  === 0x02 &&
-         data[offset+6]  === 0x01 &&
-         data[offset+8]  === 0x0d && data[offset+9]  === 0x01 &&
-         data[offset+10] === 0x03 && data[offset+11] === 0x01 &&
-         (data[offset+12] === 0x15 || data[offset+12] === 0x05);
+  return (
+    data[offset] === 0x06 &&
+    data[offset + 1] === 0x0e &&
+    data[offset + 2] === 0x2b &&
+    data[offset + 3] === 0x34 &&
+    data[offset + 4] === 0x01 &&
+    data[offset + 5] === 0x02 &&
+    data[offset + 6] === 0x01 &&
+    data[offset + 8] === 0x0d &&
+    data[offset + 9] === 0x01 &&
+    data[offset + 10] === 0x03 &&
+    data[offset + 11] === 0x01 &&
+    (data[offset + 12] === 0x15 || data[offset + 12] === 0x05)
+  );
 }
 
 export function isSoundElement(data, offset) {
-  return data[offset]    === 0x06 && data[offset+1]  === 0x0e &&
-         data[offset+2]  === 0x2b && data[offset+3]  === 0x34 &&
-         data[offset+4]  === 0x01 && data[offset+5]  === 0x02 &&
-         data[offset+6]  === 0x01 &&
-         data[offset+8]  === 0x0d && data[offset+9]  === 0x01 &&
-         data[offset+10] === 0x03 && data[offset+11] === 0x01 &&
-         data[offset+12] === 0x16;
+  return (
+    data[offset] === 0x06 &&
+    data[offset + 1] === 0x0e &&
+    data[offset + 2] === 0x2b &&
+    data[offset + 3] === 0x34 &&
+    data[offset + 4] === 0x01 &&
+    data[offset + 5] === 0x02 &&
+    data[offset + 6] === 0x01 &&
+    data[offset + 8] === 0x0d &&
+    data[offset + 9] === 0x01 &&
+    data[offset + 10] === 0x03 &&
+    data[offset + 11] === 0x01 &&
+    data[offset + 12] === 0x16
+  );
 }
 
 export function isBodyPartition(data, offset) {
-  return data[offset]    === 0x06 && data[offset+1]  === 0x0e &&
-         data[offset+2]  === 0x2b && data[offset+3]  === 0x34 &&
-         data[offset+4]  === 0x02 && data[offset+5]  === 0x05 &&
-         data[offset+6]  === 0x01 &&
-         data[offset+8]  === 0x0d && data[offset+9]  === 0x01 &&
-         data[offset+10] === 0x02 && data[offset+11] === 0x01 &&
-         data[offset+12] === 0x01 && data[offset+13] === 0x03;
+  return (
+    data[offset] === 0x06 &&
+    data[offset + 1] === 0x0e &&
+    data[offset + 2] === 0x2b &&
+    data[offset + 3] === 0x34 &&
+    data[offset + 4] === 0x02 &&
+    data[offset + 5] === 0x05 &&
+    data[offset + 6] === 0x01 &&
+    data[offset + 8] === 0x0d &&
+    data[offset + 9] === 0x01 &&
+    data[offset + 10] === 0x02 &&
+    data[offset + 11] === 0x01 &&
+    data[offset + 12] === 0x01 &&
+    data[offset + 13] === 0x03
+  );
 }
 
 export function isSMPTEKey(data, offset) {
-  return data[offset] === 0x06 && data[offset+1] === 0x0e &&
-         data[offset+2] === 0x2b && data[offset+3] === 0x34;
+  return (
+    data[offset] === 0x06 &&
+    data[offset + 1] === 0x0e &&
+    data[offset + 2] === 0x2b &&
+    data[offset + 3] === 0x34
+  );
 }
 
 export function parseLocalSet(data, offset, end) {
@@ -100,11 +139,15 @@ export async function probeMXFType(mxfFile) {
 
   if (hdr.length < 16 || !isSMPTEKey(hdr, 0)) return 'unknown';
 
-  let hasVideo = false, hasAudio = false;
+  let hasVideo = false,
+    hasAudio = false;
   let pos = 0;
 
   while (pos + 16 < hdr.length) {
-    if (!isSMPTEKey(hdr, pos)) { pos++; continue; }
+    if (!isSMPTEKey(hdr, pos)) {
+      pos++;
+      continue;
+    }
 
     if (matchUL(hdr, pos, UL_RGBA_DESC) || matchUL(hdr, pos, UL_CDCI_DESC)) {
       hasVideo = true;
@@ -135,14 +178,26 @@ export async function parseMXFMetadata(mxfFile) {
     throw new Error(`Invalid MXF file: ${mxfFile.name}`);
   }
 
-  let width = 0, height = 0, frameRate = 24, bitDepth = 12;
-  let pictureRateNumerator = null, pictureRateDenominator = null;
-  let audioSampleRate = 0, audioBitDepth = 0, audioChannels = 0;
-  let foundVideo = false, foundAudio = false, stereoscopic = false, encrypted = false;
+  let width = 0,
+    height = 0,
+    frameRate = 24,
+    bitDepth = 12;
+  let pictureRateNumerator = null,
+    pictureRateDenominator = null;
+  let audioSampleRate = 0,
+    audioBitDepth = 0,
+    audioChannels = 0;
+  let foundVideo = false,
+    foundAudio = false,
+    stereoscopic = false,
+    encrypted = false;
 
   let pos = 0;
   while (pos + 16 < hdr.length) {
-    if (!isSMPTEKey(hdr, pos)) { pos++; continue; }
+    if (!isSMPTEKey(hdr, pos)) {
+      pos++;
+      continue;
+    }
     const keyStart = pos;
     pos += 16;
     if (pos >= hdr.length) break;
@@ -157,8 +212,10 @@ export async function parseMXFMetadata(mxfFile) {
     if (matchUL(hdr, keyStart, UL_RGBA_DESC) || matchUL(hdr, keyStart, UL_CDCI_DESC)) {
       foundVideo = true;
       const props = parseLocalSet(hdr, pos, valEnd);
-      if (props[0x3203]?.length >= 4) width = new DataView(props[0x3203].buffer, props[0x3203].byteOffset).getUint32(0, false);
-      if (props[0x3202]?.length >= 4) height = new DataView(props[0x3202].buffer, props[0x3202].byteOffset).getUint32(0, false);
+      if (props[0x3203]?.length >= 4)
+        width = new DataView(props[0x3203].buffer, props[0x3203].byteOffset).getUint32(0, false);
+      if (props[0x3202]?.length >= 4)
+        height = new DataView(props[0x3202].buffer, props[0x3202].byteOffset).getUint32(0, false);
       if (props[0x3001]?.length >= 8) {
         const dv = new DataView(props[0x3001].buffer, props[0x3001].byteOffset);
         const num = dv.getUint32(0, false);
@@ -168,15 +225,28 @@ export async function parseMXFMetadata(mxfFile) {
           pictureRateDenominator = denom;
         }
       }
-      if (props[0x3301]?.length >= 4) bitDepth = new DataView(props[0x3301].buffer, props[0x3301].byteOffset).getUint32(0, false);
+      if (props[0x3301]?.length >= 4)
+        bitDepth = new DataView(props[0x3301].buffer, props[0x3301].byteOffset).getUint32(0, false);
     }
 
     if (matchUL(hdr, keyStart, UL_WAVE_DESC)) {
       foundAudio = true;
       const props = parseLocalSet(hdr, pos, valEnd);
-      if (props[0x3D03]?.length >= 8) audioSampleRate = new DataView(props[0x3D03].buffer, props[0x3D03].byteOffset).getUint32(0, false);
-      if (props[0x3D01]?.length >= 4) audioBitDepth = new DataView(props[0x3D01].buffer, props[0x3D01].byteOffset).getUint32(0, false);
-      if (props[0x3D07]?.length >= 4) audioChannels = new DataView(props[0x3D07].buffer, props[0x3D07].byteOffset).getUint32(0, false);
+      if (props[0x3d03]?.length >= 8)
+        audioSampleRate = new DataView(props[0x3d03].buffer, props[0x3d03].byteOffset).getUint32(
+          0,
+          false,
+        );
+      if (props[0x3d01]?.length >= 4)
+        audioBitDepth = new DataView(props[0x3d01].buffer, props[0x3d01].byteOffset).getUint32(
+          0,
+          false,
+        );
+      if (props[0x3d07]?.length >= 4)
+        audioChannels = new DataView(props[0x3d07].buffer, props[0x3d07].byteOffset).getUint32(
+          0,
+          false,
+        );
     }
 
     if (matchUL(hdr, keyStart, UL_STEREO_SUBDESC)) {
@@ -185,7 +255,10 @@ export async function parseMXFMetadata(mxfFile) {
     pos = valEnd;
   }
 
-  if (!foundVideo) { width = 2048; height = 1080; }
+  if (!foundVideo) {
+    width = 2048;
+    height = 1080;
+  }
   if (width === 0) width = 2048;
   if (height === 0) height = 1080;
 
@@ -204,7 +277,9 @@ export async function parseMXFMetadata(mxfFile) {
 
   return {
     video: foundVideo ? { width, height, frameRate, editRate, bitDepth, stereoscopic } : null,
-    audio: foundAudio ? { sampleRate: audioSampleRate, bitDepth: audioBitDepth, channelCount: audioChannels } : null,
+    audio: foundAudio
+      ? { sampleRate: audioSampleRate, bitDepth: audioBitDepth, channelCount: audioChannels }
+      : null,
     stereoscopic,
     encrypted,
   };
@@ -217,7 +292,10 @@ export async function isEncryptedMXF(mxfFile) {
 
   let pos = 0;
   while (pos + 16 < hdr.length) {
-    if (!isSMPTEKey(hdr, pos)) { pos++; continue; }
+    if (!isSMPTEKey(hdr, pos)) {
+      pos++;
+      continue;
+    }
     if (matchUL(hdr, pos, UL_CRYPTO_CONTEXT)) return true;
     pos += 16;
     if (pos >= hdr.length) break;
@@ -232,7 +310,9 @@ export async function buildMXFFrameIndex(mxfFile, progressCallback = null, log =
   const _log = log || (() => {});
 
   if (await isEncryptedMXF(mxfFile)) {
-    const error = new Error('This MXF is encrypted (SMPTE ST 429-6). Playback and transcoding require the content key / KDM, which this tool does not decrypt.');
+    const error = new Error(
+      'This MXF is encrypted (SMPTE ST 429-6). Playback and transcoding require the content key / KDM, which this tool does not decrypt.',
+    );
     error.code = 'ENCRYPTED_MXF';
     throw error;
   }
@@ -252,11 +332,16 @@ export async function buildMXFFrameIndex(mxfFile, progressCallback = null, log =
     let p = 0;
 
     while (p + 20 < chunk.length) {
-      if (!isSMPTEKey(chunk, p)) { p++; continue; }
+      if (!isSMPTEKey(chunk, p)) {
+        p++;
+        continue;
+      }
       if (p + 17 >= chunk.length) break;
 
       if (!firstKLVLogged && readStart + p > 32768) {
-        const keyHex = Array.from(chunk.slice(p, p + 16)).map(b => b.toString(16).padStart(2, '0')).join(' ');
+        const keyHex = Array.from(chunk.slice(p, p + 16))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join(' ');
         const isPic = isPictureElement(chunk, p);
         _log(`First body KLV @${readStart + p}: ${keyHex} (picture=${isPic})`);
         firstKLVLogged = true;
@@ -264,7 +349,9 @@ export async function buildMXFFrameIndex(mxfFile, progressCallback = null, log =
 
       if (!stereoscopic && matchUL(chunk, p, UL_STEREO_SUBDESC)) {
         stereoscopic = true;
-        _log(`StereoscopicPictureSubDescriptor @${readStart + p} — ST 429-10 left/right interleaved essence`);
+        _log(
+          `StereoscopicPictureSubDescriptor @${readStart + p} — ST 429-10 left/right interleaved essence`,
+        );
       }
 
       if (isPictureElement(chunk, p)) {
@@ -315,7 +402,9 @@ export async function buildMXFFrameIndex(mxfFile, progressCallback = null, log =
       fileOffset = nextOffset;
     }
   }
-  _log(`Pass 1 (KLV scan): ${frameIndex.length} frames in ${((performance.now() - t0) / 1000).toFixed(1)}s`);
+  _log(
+    `Pass 1 (KLV scan): ${frameIndex.length} frames in ${((performance.now() - t0) / 1000).toFixed(1)}s`,
+  );
 
   if (frameIndex.length === 0) {
     console.warn('KLV scan found 0 picture elements — falling back to J2K SOC marker scan');
@@ -326,20 +415,30 @@ export async function buildMXFFrameIndex(mxfFile, progressCallback = null, log =
       const chunk = new Uint8Array(await mxfFile.slice(fileOffset, readEnd).arrayBuffer());
 
       for (let p = 0; p + 4 < chunk.length; p++) {
-        if (chunk[p] === 0xFF && chunk[p+1] === 0x4F &&
-            chunk[p+2] === 0xFF && chunk[p+3] === 0x51) {
+        if (
+          chunk[p] === 0xff &&
+          chunk[p + 1] === 0x4f &&
+          chunk[p + 2] === 0xff &&
+          chunk[p + 3] === 0x51
+        ) {
           if (p + 6 < chunk.length) {
-            const sizLen = (chunk[p+4] << 8) | chunk[p+5];
+            const sizLen = (chunk[p + 4] << 8) | chunk[p + 5];
             let frameEnd = p + 1;
             let foundEnd = false;
 
             for (let q = p + sizLen + 4; q + 1 < chunk.length; q++) {
-              if (chunk[q] === 0xFF && chunk[q+1] === 0x4F && q + 3 < chunk.length && chunk[q+2] === 0xFF && chunk[q+3] === 0x51) {
+              if (
+                chunk[q] === 0xff &&
+                chunk[q + 1] === 0x4f &&
+                q + 3 < chunk.length &&
+                chunk[q + 2] === 0xff &&
+                chunk[q + 3] === 0x51
+              ) {
                 frameEnd = q;
                 foundEnd = true;
                 break;
               }
-              if (chunk[q] === 0xFF && chunk[q+1] === 0xD9) {
+              if (chunk[q] === 0xff && chunk[q + 1] === 0xd9) {
                 frameEnd = q + 2;
                 foundEnd = true;
                 break;
@@ -368,20 +467,28 @@ export async function buildMXFFrameIndex(mxfFile, progressCallback = null, log =
 
   if (stereoscopic && frameIndex.length > 0) {
     if (frameIndex.length % 2 !== 0) {
-      console.warn(`Stereoscopic MXF has odd picture element count (${frameIndex.length}) — dropping unpaired trailing element`);
+      console.warn(
+        `Stereoscopic MXF has odd picture element count (${frameIndex.length}) — dropping unpaired trailing element`,
+      );
     }
     const editUnits = Math.floor(frameIndex.length / 2);
     for (let i = 0; i < editUnits; i++) {
       const left = frameIndex[i * 2];
       const right = frameIndex[i * 2 + 1];
-      frameIndex[i] = { offset: left.offset, size: left.size, rightEye: { offset: right.offset, size: right.size } };
+      frameIndex[i] = {
+        offset: left.offset,
+        size: left.size,
+        rightEye: { offset: right.offset, size: right.size },
+      };
     }
     frameIndex.length = editUnits;
     _log(`Stereoscopic fold: ${editUnits} edit units (left/right paired)`);
   }
 
   const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
-  _log(`Frame index complete: ${frameIndex.length} frames from ${(mxfFile.size / 1024 / 1024).toFixed(1)}MB file (${elapsed}s)`);
+  _log(
+    `Frame index complete: ${frameIndex.length} frames from ${(mxfFile.size / 1024 / 1024).toFixed(1)}MB file (${elapsed}s)`,
+  );
   return frameIndex;
 }
 
@@ -397,14 +504,18 @@ function parsePrimerPack(headerData) {
     if (p + 8 > end) break;
 
     const count = new DataView(headerData.buffer, headerData.byteOffset + p).getUint32(0, false);
-    const itemLength = new DataView(headerData.buffer, headerData.byteOffset + p + 4).getUint32(0, false);
+    const itemLength = new DataView(headerData.buffer, headerData.byteOffset + p + 4).getUint32(
+      0,
+      false,
+    );
     p += 8;
     if (itemLength !== 18) break;
 
     for (let i = 0; i < count && p + 18 <= end; i++, p += 18) {
       const tag = (headerData[p] << 8) | headerData[p + 1];
       const ul = Array.from(headerData.subarray(p + 2, p + 18))
-        .map((b) => b.toString(16).padStart(2, '0')).join('');
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
       map.set(tag, ul);
     }
     break;
@@ -425,8 +536,14 @@ export function parseMCALabels(headerData) {
 
   let pos = 0;
   while (pos + 20 < headerData.length) {
-    if (headerData[pos] !== 0x06 || headerData[pos+1] !== 0x0e) { pos++; continue; }
-    if (!matchUL(headerData, pos, UL_MCA_CHANNEL_SUBDESC)) { pos++; continue; }
+    if (headerData[pos] !== 0x06 || headerData[pos + 1] !== 0x0e) {
+      pos++;
+      continue;
+    }
+    if (!matchUL(headerData, pos, UL_MCA_CHANNEL_SUBDESC)) {
+      pos++;
+      continue;
+    }
 
     const ber = decodeBER(headerData, pos + 16);
     const setStart = pos + 16 + ber.bytesRead;
@@ -444,7 +561,7 @@ export function parseMCALabels(headerData) {
       const ulBytes = props[tagLabelDictID];
       if (ulBytes?.length >= 16) {
         const identity = Array.from(ulBytes.slice(8, 12))
-          .map(b => b.toString(16).padStart(2, '0'))
+          .map((b) => b.toString(16).padStart(2, '0'))
           .join('');
         label = CHANNEL_LABELS[identity] || null;
       }
@@ -452,7 +569,8 @@ export function parseMCALabels(headerData) {
       if (channelIndex >= 0 && label) {
         labels.push({ channelIndex, label });
       }
-    } catch (e) {
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
     }
 
     pos = setEnd;
@@ -466,20 +584,33 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
 
   const hdrSize = Math.min(audioMxfFile.size, 2 * 1024 * 1024);
   const hdr = new Uint8Array(await audioMxfFile.slice(0, hdrSize).arrayBuffer());
-  let sampleRate = 48000, bitDepth = 24, channelCount = 6;
+  let sampleRate = 48000,
+    bitDepth = 24,
+    channelCount = 6;
   let pos = 0;
 
   while (pos + 16 < hdr.length) {
-    if (!isSMPTEKey(hdr, pos)) { pos++; continue; }
+    if (!isSMPTEKey(hdr, pos)) {
+      pos++;
+      continue;
+    }
     if (matchUL(hdr, pos, UL_WAVE_DESC)) {
       const ber = decodeBER(hdr, pos + 16);
       const vStart = pos + 16 + ber.bytesRead;
       const vEnd = Math.min(vStart + ber.length, hdr.length);
       const props = parseLocalSet(hdr, vStart, vEnd);
-      if (props[0x3D03]?.length >= 8) sampleRate = new DataView(props[0x3D03].buffer, props[0x3D03].byteOffset).getUint32(0, false);
-      if (props[0x3D01]?.length >= 4) bitDepth = new DataView(props[0x3D01].buffer, props[0x3D01].byteOffset).getUint32(0, false);
-      if (props[0x3D07]?.length >= 4) channelCount = new DataView(props[0x3D07].buffer, props[0x3D07].byteOffset).getUint32(0, false);
-      console.log(`Audio MXF: ${channelCount}ch, ${sampleRate}Hz, ${bitDepth}-bit`);
+      if (props[0x3d03]?.length >= 8)
+        sampleRate = new DataView(props[0x3d03].buffer, props[0x3d03].byteOffset).getUint32(
+          0,
+          false,
+        );
+      if (props[0x3d01]?.length >= 4)
+        bitDepth = new DataView(props[0x3d01].buffer, props[0x3d01].byteOffset).getUint32(0, false);
+      if (props[0x3d07]?.length >= 4)
+        channelCount = new DataView(props[0x3d07].buffer, props[0x3d07].byteOffset).getUint32(
+          0,
+          false,
+        );
       break;
     }
     pos++;
@@ -488,16 +619,15 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
   let mcaLabels = null;
   try {
     mcaLabels = parseMCALabels(hdr);
-    if (mcaLabels) {
-      console.log(`[MXF Audio] MCA labels: ${mcaLabels.map(l => `ch${l.channelIndex}=${l.label}`).join(', ')}`);
-    }
   } catch (e) {
     console.warn('[MXF Audio] MCA label parsing failed:', e.message);
   }
 
   const bytesPerSample = bitDepth / 8;
   const chunkSize = 4 * 1024 * 1024;
-  let fileOffset = 0, pcmOffset = 0, pcmSize = 0;
+  let fileOffset = 0,
+    pcmOffset = 0,
+    pcmSize = 0;
   let bodyPartitionOffset = 0;
 
   while (fileOffset < audioMxfFile.size && bodyPartitionOffset === 0) {
@@ -505,10 +635,12 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
     const chunk = new Uint8Array(await audioMxfFile.slice(fileOffset, end).arrayBuffer());
     let sp = 0;
     while (sp + 20 < chunk.length) {
-      if (!isSMPTEKey(chunk, sp)) { sp++; continue; }
+      if (!isSMPTEKey(chunk, sp)) {
+        sp++;
+        continue;
+      }
       if (isBodyPartition(chunk, sp)) {
         bodyPartitionOffset = fileOffset + sp;
-        console.log(`[MXF Audio] Body Partition Pack at offset ${bodyPartitionOffset}`);
         break;
       }
       sp++;
@@ -517,7 +649,6 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
   }
 
   fileOffset = bodyPartitionOffset;
-  let audioFrameCount = 0;
   let isFrameWrapped = false;
   const audioFrameIndex = [];
 
@@ -526,17 +657,18 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
     const chunk = new Uint8Array(await audioMxfFile.slice(fileOffset, end).arrayBuffer());
     let sp = 0;
     while (sp + 20 < chunk.length) {
-      if (!isSMPTEKey(chunk, sp)) { sp++; continue; }
+      if (!isSMPTEKey(chunk, sp)) {
+        sp++;
+        continue;
+      }
       if (isSoundElement(chunk, sp)) {
         const ber = decodeBER(chunk, sp + 16);
         if (ber.length > 0) {
           const dataOffset = fileOffset + sp + 16 + ber.bytesRead;
-          audioFrameCount++;
 
           if (ber.length > chunkSize) {
             pcmOffset = dataOffset;
             pcmSize = ber.length;
-            console.log(`[MXF Audio] Clip-wrapped audio: ${(pcmSize / 1048576).toFixed(1)}MB`);
             break;
           }
 
@@ -561,7 +693,6 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
 
   if (pcmOffset === 0 && audioFrameIndex.length > 0) {
     isFrameWrapped = true;
-    console.log(`[MXF Audio] Frame-wrapped: ${audioFrameIndex.length} elements, ${(pcmSize / 1048576).toFixed(1)}MB PCM`);
   }
 
   if (pcmSize === 0 && !isFrameWrapped) {
@@ -573,7 +704,6 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
   const totalDurationSec = totalSamples / sampleRate;
 
   if (forceProgressive || totalDurationSec > progressiveThresholdSec) {
-    console.log(`[MXF Audio] Progressive mode: ${totalDurationSec.toFixed(1)}s`);
     return {
       progressive: true,
       audioMxfFile,
@@ -596,17 +726,20 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
   let pcm;
 
   if (isFrameWrapped) {
-    console.log(`[MXF Audio] Reading ${audioFrameIndex.length} frame-wrapped elements → ${totalDurationSec.toFixed(1)}s`);
     pcm = new Uint8Array(pcmCappedSize);
     let writePos = 0;
     for (const frame of audioFrameIndex) {
       if (writePos + frame.size > pcmCappedSize) break;
-      const frameData = new Uint8Array(await audioMxfFile.slice(frame.offset, frame.offset + frame.size).arrayBuffer());
+      const frameData = new Uint8Array(
+        await audioMxfFile.slice(frame.offset, frame.offset + frame.size).arrayBuffer(),
+      );
       pcm.set(frameData, writePos);
       writePos += frame.size;
     }
   } else {
-    pcm = new Uint8Array(await audioMxfFile.slice(pcmOffset, pcmOffset + pcmCappedSize).arrayBuffer());
+    pcm = new Uint8Array(
+      await audioMxfFile.slice(pcmOffset, pcmOffset + pcmCappedSize).arrayBuffer(),
+    );
   }
 
   const audioCtx = new OfflineAudioContext(channelCount, totalSamples, sampleRate);
@@ -617,23 +750,38 @@ export async function extractAudioFromMXF(audioMxfFile, options = {}) {
     for (let s = 0; s < totalSamples; s++) {
       const off = s * blockAlign + ch * bytesPerSample;
       if (bytesPerSample === 3) {
-        let v = pcm[off] | (pcm[off+1] << 8) | (pcm[off+2] << 16);
-        if (v & 0x800000) v |= ~0xFFFFFF;
+        let v = pcm[off] | (pcm[off + 1] << 8) | (pcm[off + 2] << 16);
+        if (v & 0x800000) v |= ~0xffffff;
         chData[s] = v / 8388608.0;
       } else if (bytesPerSample === 2) {
-        let v = pcm[off] | (pcm[off+1] << 8);
-        if (v & 0x8000) v |= ~0xFFFF;
+        let v = pcm[off] | (pcm[off + 1] << 8);
+        if (v & 0x8000) v |= ~0xffff;
         chData[s] = v / 32768.0;
       }
     }
   }
 
-  return { audioBuffer, channelCount, sampleRate, bitDepth, duration: totalSamples / sampleRate, totalSamples, mcaLabels };
+  return {
+    audioBuffer,
+    channelCount,
+    sampleRate,
+    bitDepth,
+    duration: totalSamples / sampleRate,
+    totalSamples,
+    mcaLabels,
+  };
 }
 
 export async function readAudioChunk(audioMeta, startSample, sampleCount) {
-  const { audioMxfFile, pcmOffset, channelCount, bytesPerSample, blockAlign,
-          isFrameWrapped, audioFrameIndex } = audioMeta;
+  const {
+    audioMxfFile,
+    pcmOffset,
+    channelCount,
+    bytesPerSample,
+    blockAlign,
+    isFrameWrapped,
+    audioFrameIndex,
+  } = audioMeta;
 
   const actualCount = Math.min(sampleCount, audioMeta.totalSamples - startSample);
   if (actualCount <= 0) return null;
@@ -641,22 +789,23 @@ export async function readAudioChunk(audioMeta, startSample, sampleCount) {
   let pcm;
 
   if (isFrameWrapped && audioFrameIndex) {
-    const samplesPerFrame = audioFrameIndex.length > 0
-      ? Math.floor(audioFrameIndex[0].size / blockAlign)
-      : 0;
+    const samplesPerFrame =
+      audioFrameIndex.length > 0 ? Math.floor(audioFrameIndex[0].size / blockAlign) : 0;
 
     if (samplesPerFrame === 0) return null;
 
     const startFrame = Math.floor(startSample / samplesPerFrame);
     const endFrame = Math.min(
       Math.ceil((startSample + actualCount) / samplesPerFrame),
-      audioFrameIndex.length
+      audioFrameIndex.length,
     );
 
     const chunks = [];
     for (let f = startFrame; f < endFrame; f++) {
       const frame = audioFrameIndex[f];
-      const data = new Uint8Array(await audioMxfFile.slice(frame.offset, frame.offset + frame.size).arrayBuffer());
+      const data = new Uint8Array(
+        await audioMxfFile.slice(frame.offset, frame.offset + frame.size).arrayBuffer(),
+      );
       chunks.push(data);
     }
 
@@ -683,12 +832,12 @@ export async function readAudioChunk(audioMeta, startSample, sampleCount) {
       const off = s * blockAlign + ch * bytesPerSample;
       if (off + bytesPerSample > pcm.length) break;
       if (bytesPerSample === 3) {
-        let v = pcm[off] | (pcm[off+1] << 8) | (pcm[off+2] << 16);
-        if (v & 0x800000) v |= ~0xFFFFFF;
+        let v = pcm[off] | (pcm[off + 1] << 8) | (pcm[off + 2] << 16);
+        if (v & 0x800000) v |= ~0xffffff;
         chData[s] = v / 8388608.0;
       } else if (bytesPerSample === 2) {
-        let v = pcm[off] | (pcm[off+1] << 8);
-        if (v & 0x8000) v |= ~0xFFFF;
+        let v = pcm[off] | (pcm[off + 1] << 8);
+        if (v & 0x8000) v |= ~0xffff;
         chData[s] = v / 32768.0;
       }
     }

@@ -3,7 +3,13 @@
   "version": "0.3.0",
   "description": "Read-only JavaScript MXF parser helpers for SMPTE KLV and DCP-oriented MXF metadata.",
   "type": "module",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "types": "./src/index.d.ts",
   "files": [
     "src",
     "README.md",
@@ -13,7 +19,10 @@
   ],
   "scripts": {
     "test": "node --test",
-    "scan": "node scripts/security-scan.js"
+    "scan": "node scripts/security-scan.js",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [
     "mxf",
@@ -33,5 +42,12 @@
   "homepage": "https://github.com/filmprocessor/filmprocessor-mxf-parser#readme",
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "eslint": "9.39.5",
+    "globals": "16.5.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
   }
 }

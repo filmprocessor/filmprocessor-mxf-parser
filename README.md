@@ -31,6 +31,17 @@ const frames = await buildMXFFrameIndex(file);
 console.log({ type, metadata, frameCount: frames.length });
 ```
 
+- `decodeBER(data, offset)` returns `{ length, bytesRead }` for the BER length at `offset`.
+- `matchUL(data, offset, ul)` returns whether the bytes at `offset` start with `ul`.
+- `isSMPTEKey(data, offset)` returns whether a SMPTE UL prefix starts at `offset`.
+- `isPictureElement(data, offset)` returns whether the key at `offset` is a picture essence element.
+- `isSoundElement(data, offset)` returns whether the key at `offset` is a sound essence element.
+- `isBodyPartition(data, offset)` returns whether the key at `offset` is a body partition pack.
+- `parseLocalSet(data, offset, end)` returns an object mapping each 2-byte local tag to its value bytes.
+- `parseMCALabels(headerData)` returns an array of `{ channelIndex, label }`, or `null` when none are found.
+- `extractAudioFromMXF(file, { progressiveThresholdSec, forceProgressive })` returns a decoded `audioBuffer` with its format, or a `progressive: true` description for `readAudioChunk`.
+- `readAudioChunk(audioMeta, startSample, sampleCount)` returns one `Float32Array` per channel, or `null` past the end.
+
 ## Scope
 
 Included:
@@ -76,6 +87,13 @@ Consumers that counted individual eye frames must adapt to edit-unit indexing.
 This package is parser-only and should be treated as untrusted-input handling
 code. Avoid running it with elevated privileges, and report malformed-file
 crashes or excessive CPU/memory behavior through `SECURITY.md`.
+
+## Development
+
+Run `npm ci`, then `npm run lint`, `npm run format:check` and `npm test`.
+`npm run format` applies the Prettier style. Type definitions sit beside the
+sources in `src/*.d.ts`, and `test/types.test.js` checks that they declare
+every export.
 
 ## License
 
